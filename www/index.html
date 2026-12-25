@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEADSHOT PRO</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #151515;
+  padding: 25px 15px;
+  text-align: center;
+  border-bottom: 2px solid #ff2020;
+}
+.logo {
+  font-size: 29px;
+  font-weight: bold;
+  color: #ff2525;
+  text-shadow: 0 0 15px red;
+}
+header p {
+  color: #aaa;
+  font-size: 12px;
+}
+main {
+  padding: 20px;
+}
+.hero {
+  background: linear-gradient(135deg,#300000,#111);
+  border: 1px solid #ff2525;
+  border-radius: 15px;
+  padding: 25px 15px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.hero h2 {
+  color: #ff2929;
+}
+.card {
+  background: #181818;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 13px;
+}
+.card h3 {
+  color: #ff3030;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 9px;
+  background: #e51d25;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+}
+button:active {
+  background: #a80000;
+}
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  background: #222;
+  border: 1px solid #555;
+  border-radius: 8px;
+  color: white;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎯 HEADSHOT PRO</div>
+  <p>YOUR GAMING COMPANION</p>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h2>مرحباً بك في HEADSHOT PRO</h2>
+    <p>طور مهاراتك وخصص تجربة اللعب الخاصة بك</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 إعدادات الحساسية</h3>
+    <p>استعرض إعدادات الحساسية واضبطها حسب تجربتك.</p>
+    <button onclick="showPage('sensitivity')">فتح الإعدادات</button>
+  </div>
+
+  <div class="card">
+    <h3>🎮 إعدادات HUD</h3>
+    <p>تعرف على طرق ترتيب أزرار التحكم.</p>
+    <button onclick="showPage('hud')">فتح HUD</button>
+  </div>
+
+  <div class="card">
+    <h3>🔥 تدريب التصويب</h3>
+    <p>تدرب على دقة التصويب وسرعة الاستجابة.</p>
+    <button onclick="showPage('training')">ابدأ التدريب</button>
+  </div>
+</section>
+
+<section id="sensitivity" class="page">
+  <div class="card">
+    <h2>إعدادات الحساسية</h2>
+    <label>عام</label>
+    <input type="number" value="90" min="0" max="200">
+    <label>النقطة الحمراء</label>
+    <input type="number" value="85" min="0" max="200">
+    <label>منظار 2X</label>
+    <input type="number" value="80" min="0" max="200">
+    <label>منظار 4X</label>
+    <input type="number" value="75" min="0" max="200">
+    <button onclick="alert('تم حفظ إعداداتك')">حفظ الإعدادات</button>
+    <br><br>
+    <button onclick="showPage('home')">العودة للرئيسية</button>
+  </div>
+</section>
+
+<section id="hud" class="page">
+  <div class="card">
+    <h2>إعدادات HUD</h2>
+    <p>رتب أزرار التحكم داخل اللعبة بالطريقة التي تناسبك.</p>
+    <p>تذكر أن هذه الصفحة دليل إرشادي ولا تغير إعدادات اللعبة تلقائياً.</p>
+    <button onclick="showPage('home')">العودة للرئيسية</button>
+  </div>
+</section>
+
+<section id="training" class="page">
+  <div class="card">
+    <h2>تدريب التصويب</h2>
+    <p>تدرب على سرعة الاستجابة والتركيز.</p>
+    <button onclick="showPage('home')">العودة للرئيسية</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+HEADSHOT PRO © 2026
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
